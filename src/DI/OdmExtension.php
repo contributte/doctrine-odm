@@ -21,6 +21,7 @@ final class OdmExtension extends AbstractExtension
 
 	public function getConfigSchema(): Schema
 	{
+		/** @var array{tempDir?: string|null} $parameters */
 		$parameters = $this->getContainerBuilder()->parameters;
 		$proxyDir = isset($parameters['tempDir']) ? $parameters['tempDir'] . '/cache/doctrine.odm.proxy' : null;
 		$hydratorDir = isset($parameters['tempDir']) ? $parameters['tempDir'] . '/cache/doctrine.odm.hydrator' : null;
@@ -119,7 +120,10 @@ final class OdmExtension extends AbstractExtension
 
 		/** @var ServiceDefinition $client */
 		$client = $builder->getDefinitionByType(Client::class);
-		$client->getFactory()->arguments[2] += ['typeMap' => DocumentManager::CLIENT_TYPEMAP];
+		/** @var array<mixed> $options */
+		$options = $client->getFactory()->arguments[2];
+		$options += ['typeMap' => DocumentManager::CLIENT_TYPEMAP];
+		$client->getFactory()->arguments[2] = $options;
 
 		$types = $this->config->types;
 		foreach ($types as $name => $class) {

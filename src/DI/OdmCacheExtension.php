@@ -3,7 +3,7 @@
 namespace Nettrine\ODM\DI;
 
 use Doctrine\Common\Cache\Cache;
-use Nette\DI\Definitions\Definition;
+use Nette\DI\Definitions\ServiceDefinition;
 use Nette\DI\Definitions\Statement;
 use Nette\Schema\Expect;
 use Nette\Schema\Schema;
@@ -16,7 +16,7 @@ use stdClass;
 final class OdmCacheExtension extends AbstractExtension
 {
 
-	private Definition|string|null $defaultDriverDef = null;
+	private ServiceDefinition|string|null $defaultDriverDef = null;
 
 	public function getConfigSchema(): Schema
 	{
@@ -57,7 +57,7 @@ final class OdmCacheExtension extends AbstractExtension
 		);
 	}
 
-	private function loadSpecificDriver(string|Statement|null $config, string $prefix): Definition|string
+	private function loadSpecificDriver(string|Statement|null $config, string $prefix): ServiceDefinition|string
 	{
 		if ($config !== null) {
 			$builder = $this->getContainerBuilder();
@@ -71,7 +71,7 @@ final class OdmCacheExtension extends AbstractExtension
 		return $this->loadDefaultDriver();
 	}
 
-	private function loadDefaultDriver(): Definition|string
+	private function loadDefaultDriver(): ServiceDefinition|string
 	{
 		if ($this->defaultDriverDef !== null) {
 			return $this->defaultDriverDef;
